@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+
+  backend:
+    build: ./hostel-backend
+    container_name: hostelops_backend
+    restart: always
+    expose:
+      - "5000"
+    env_file:
+      - ./hostel-backend/.env
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo
+    container_name: hostelops_mongo
+    restart: always
+    volumes:
+      - mongo_data:/data/db
+
+  frontend:
+    build: ./hostelops-frontend
+    container_name: hostelops_frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
